@@ -70,8 +70,14 @@ void Game::Update(float deltaTime)
 		return;
 	}
 	mCamera.Update(deltaTime);
+
+	// this give you the boundaries of the camera
+	const sf::FloatRect camBounds = mCamera.GetCameraBoundaries();
+	// update player
+	mPlayer.Update(deltaTime, mInputManager, camBounds);
+
 	mScoreUI.SetScore(mScore);
-	EnemySpawner::GetInstance().Update(deltaTime, mCamera.GetCameraBoundaries(), Vector(50.0f, 50.0f));
+	EnemySpawner::GetInstance().Update(deltaTime, mCamera.GetCameraBoundaries(), mPlayer.GetPosition());
 	
 }
 
@@ -99,6 +105,7 @@ void Game::Render()
 		// and scroll the texture
 		bgSprite.setTextureRect({ {0, top}, {SCREEN_W, SCREEN_H} });
 		mWindow.draw(bgSprite);
+		mPlayer.Draw(mWindow);
 		EnemySpawner::GetInstance().Draw(mWindow);
 
 		Camera::ResetToDefault(mWindow);

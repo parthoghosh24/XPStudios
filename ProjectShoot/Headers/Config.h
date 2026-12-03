@@ -13,3 +13,9 @@
 #define ENEMY_SPAWN_INTERVAL 0.5f
 #define ENEMY_SPAWN_DELAY 2.0f
 
+// Player config
+#define PLAYER_MOVE_SPEED 350.0f
+#define PLAYER_MAX_HEALTH 100
+#define PLAYER_RADIUS 5.0f
+#define PLAYER_ORIPOS SCREEN_W * 0.5f, SCREEN_H * 0.8f
+

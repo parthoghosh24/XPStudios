@@ -8,6 +8,7 @@
 #include <InputManager.h>
 #include <MainMenu.h>
 #include <ScoreUI.h>
+#include <Player.h>
 
 /*
 * Game.h - This is the core class of the game which will handle various
@@ -21,23 +22,27 @@ public:
 	void Run();
 
 private:
-	sf::RenderWindow mWindow; // Window to be rendered	
-	Camera mCamera;	
-	ScoreUI mScoreUI;
-	int mScore = 0;
-
-	void HandleEvents();
-	void Update(float deltaTime); // Similar to Unity, we could handle the update logic in this
-	void Render();
-
 	enum class State : uint8_t
 	{
 		MainMenu,
 		Game
 	};
 
+	sf::RenderWindow mWindow; // Window to be rendered	
+	Camera mCamera;	
+	ScoreUI mScoreUI;
+	int mScore = 0;
 	State mCurrentState = State::MainMenu;
 	InputManager mInputManager;
 	MainMenu mMainMenu;
+	Player mPlayer;
+
+	void HandleEvents();
+	void Update(float deltaTime); // Similar to Unity, we could handle the update logic in this
+	void Render();
+
+	
+
+	
 
 };
