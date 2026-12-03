@@ -21,6 +21,10 @@ public:
 	void Update(float deltaTime, Vector playerPos);
 	void Draw(sf::RenderWindow& worldWindow);
 	void TakeDamage(int damage) override;
+	int GetHealth() const;
+	bool IsDead() const;
+	Vector GetPosition() const;
+	float GetRadius() const;
 
 	// This returns the sprite size so we could calculate collision, bounds and stuff
 	sf::Vector2f GetSize() const;

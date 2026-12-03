@@ -40,7 +40,7 @@ private:
 	void HandleEvents();
 	void Update(float deltaTime); // Similar to Unity, we could handle the update logic in this
 	void Render();
-
+	void ResetGame();
 	
 
 	

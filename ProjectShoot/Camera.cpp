@@ -39,3 +39,8 @@ sf::FloatRect Camera::GetCameraBoundaries() const
 	*/
 	return {mCameraView.getCenter() - cameraSize/2.f, cameraSize}; 
 }
+
+void Camera::Reset()
+{
+	mCameraView.setCenter(mCameraView.getSize() / 2.0f);
+}

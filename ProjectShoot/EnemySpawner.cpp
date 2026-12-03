@@ -1,4 +1,5 @@
 #include "EnemySpawner.h"
+#include "Collision.h"
 
 void EnemySpawner::Initialize()
 {
@@ -9,9 +10,12 @@ void EnemySpawner::Initialize()
 	mCurrentState = State::Spawning;
 
 	mTimer = ENEMY_SPAWN_INTERVAL;
+
+	mSpawnedInWave = 0;
+	mSpawnedTotal = 0;
 }
 
-void EnemySpawner::Update(float deltaTime, const sf::FloatRect& camBounds, const Vector& playerPos)
+void EnemySpawner::Update(float deltaTime, const sf::FloatRect& camBounds, Player& player)
 {
 	mTimer += deltaTime;
 
@@ -75,11 +79,16 @@ void EnemySpawner::Update(float deltaTime, const sf::FloatRect& camBounds, const
 	// Loop through all enemies and update them
 	for (Enemy& enemy : mEnemies)
 	{
-		enemy.Update(deltaTime, playerPos);
+		if (!enemy.IsDead())
+		{
+			enemy.Update(deltaTime, player.GetPosition());
+		}
 	}
 
+	HandleCollisions(player);
+
 	// Removing enemies once they have gone past the cam bounds - https://stackoverflow.com/questions/39019806/using-erase-remove-if-idiom
-	mEnemies.erase(std::remove_if(mEnemies.begin(), mEnemies.end(), [&](const Enemy& enemy) {return enemy.IsBelow(camBounds); }), mEnemies.end());
+	mEnemies.erase(std::remove_if(mEnemies.begin(), mEnemies.end(), [&](const Enemy& enemy) {return  enemy.IsDead() || enemy.IsBelow(camBounds); }), mEnemies.end());
 
 
 }
@@ -104,4 +113,36 @@ void EnemySpawner::SpawnEnemy(const sf::FloatRect& camBounds)
 
 	enemy.SetPosition(Vector(xDist(mRange), camBounds.position.y - enemySize.y));
 
+}
+
+void EnemySpawner::HandleCollisions(Player& player)
+{
+	for (Enemy& enemy : mEnemies)
+	{
+		if (player.IsDead())
+			break;
+
+		if (enemy.IsDead())
+			continue;
+
+		// Projectile and enemy collision
+		while (!enemy.IsDead() && player.TryProjectileHit(enemy.GetPosition(), enemy.GetRadius()))
+		{
+			enemy.TakeDamage(PLAYER_PROJECTILE_DAMAGE);
+		}
+		// Do not check contact collision for dead enemies
+		if (enemy.IsDead())
+			continue;
+
+		// Player and enemy collision
+		bool collided = Collision::CircleCircle(player.GetPosition(), player.GetRadius(), 
+												enemy.GetPosition(), enemy.GetRadius());
+		if (collided)
+		{
+			player.TakeDamage(ENEMY_CONTACT_DAMAGE);
+
+			// Remove the enemy on contact
+			enemy.TakeDamage(enemy.GetHealth());
+		}
+	}
 }

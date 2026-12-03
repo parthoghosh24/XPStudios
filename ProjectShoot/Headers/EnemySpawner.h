@@ -3,6 +3,10 @@
 #include <Config.h>
 #include <vector>
 #include <random>
+#include "Player.h"
+
+// I need this for dealing damage on player
+class Player;
 
 class EnemySpawner
 {
@@ -17,7 +21,7 @@ public:
 		return instance;
 	}
 	void Initialize();
-	void Update(float deltaTime, const sf::FloatRect& camBounds, const Vector& playerPos);
+	void Update(float deltaTime, const sf::FloatRect& camBounds, Player& player);
 	void Draw(sf::RenderWindow& worldWindow);
 
 private:
@@ -42,4 +46,5 @@ private:
 	// For random generation https://en.cppreference.com/cpp/numeric/random/uniform_int_distribution
 	std::mt19937 mRange{ std::random_device{}() };
 	
+	void HandleCollisions(Player& player);
 };

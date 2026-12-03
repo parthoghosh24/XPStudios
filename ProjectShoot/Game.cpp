@@ -56,6 +56,7 @@ void Game::Update(float deltaTime)
 		{
 		case MenuAction::Start:
 			// Play the actual game
+			ResetGame();
 			mCurrentState = State::Game;
 			break;
 		case MenuAction::Exit:
@@ -69,6 +70,8 @@ void Game::Update(float deltaTime)
 		// This ensures the worlds stays frozen for the menu
 		return;
 	}
+
+	// Gameplay Update
 	mCamera.Update(deltaTime);
 
 	// this give you the boundaries of the camera
@@ -76,8 +79,25 @@ void Game::Update(float deltaTime)
 	// update player
 	mPlayer.Update(deltaTime, mInputManager, camBounds);
 
+	// HP DEBUG ONLY
+	if (mInputManager.WasPressed(sf::Keyboard::Key::H))
+	{
+		mPlayer.TakeDamage(10);
+
+		LOG_LN("Player HP: " << mPlayer.GetHealth());
+	}
+
 	mScoreUI.SetScore(mScore);
-	EnemySpawner::GetInstance().Update(deltaTime, mCamera.GetCameraBoundaries(), mPlayer.GetPosition());
+	EnemySpawner::GetInstance().Update(deltaTime, mCamera.GetCameraBoundaries(), mPlayer);
+
+	if (mPlayer.IsDead())
+	{
+		// TODO: GAMEOVER PAGE. Now it goes back to MainMenu. 
+		// I add reset method for camera, player, and updated Enemy Initialize().
+		// You can just reuse MenuAction::Start, but if you created a new button for restart, remember to call ResetGame();.
+		mCurrentState = State::MainMenu;
+		return;
+	}
 	
 }
 
@@ -105,7 +125,12 @@ void Game::Render()
 		// and scroll the texture
 		bgSprite.setTextureRect({ {0, top}, {SCREEN_W, SCREEN_H} });
 		mWindow.draw(bgSprite);
-		mPlayer.Draw(mWindow);
+
+		if (!mPlayer.IsDead())
+		{
+			mPlayer.Draw(mWindow);
+		}
+		
 		EnemySpawner::GetInstance().Draw(mWindow);
 
 		Camera::ResetToDefault(mWindow);
@@ -114,4 +139,16 @@ void Game::Render()
 	}	
 	mWindow.display();
 
+}
+
+void Game::ResetGame()
+{
+	mCamera.Reset();
+
+	mPlayer.Reset();
+
+	EnemySpawner::GetInstance().Initialize();
+
+	mScore = 0;
+	mScoreUI.SetScore(mScore);
 }

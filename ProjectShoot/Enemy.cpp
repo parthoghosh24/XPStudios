@@ -8,7 +8,7 @@ static std::mt19937 mRange{ std::random_device{}() }; // We don't need this to b
 Enemy::Enemy(): mEnemySprite(AssetManager::GetInstance().GetTexture("Assets/Enemy/enemy.png", false)),
 				mEnemyEngineSprite(AssetManager::GetInstance().GetTexture("Assets/Enemy/enemyEngine.png", false)),
 				mPosition(Vector(0.0f, 0.0f)),
-				mHealth(1),
+				mHealth(ENEMY_MAX_HEALTH),
 				mEnemySpeed(ENEMY_MOVE_SPEED),
 				mEnemyEngineTimer(0.f)
 {
@@ -67,6 +67,12 @@ void Enemy::Update(float deltaTime, Vector playerPos)
 	}
 	
 	//TODO: use playerPos to shoot at it
+	
+	// HP DEBUG ONLY
+	/*if (mElapsed >= 2.0f)
+	{
+		TakeDamage(ENEMY_MAX_HEALTH);
+	}*/
 }
 
 void Enemy::Draw(sf::RenderWindow& worldWindow)
@@ -76,12 +82,27 @@ void Enemy::Draw(sf::RenderWindow& worldWindow)
 	// actual ship
 	worldWindow.draw(mEnemyEngineSprite);
 	worldWindow.draw(mEnemySprite);
+
+
+	// Enemy hitbox debug tool
+	sf::CircleShape hitbox(ENEMY_RADIUS);
+
+	hitbox.setOrigin({ ENEMY_RADIUS, ENEMY_RADIUS });
+	hitbox.setPosition({ mPosition.mX, mPosition.mY });
+
+	hitbox.setFillColor(sf::Color::Transparent);
+	hitbox.setOutlineColor(sf::Color::Red);
+	hitbox.setOutlineThickness(-1.0f);
+	worldWindow.draw(hitbox);
 	
 }
 
 void Enemy::TakeDamage(int damage)
 {
-	// TODO: Taking damage
+	if (damage > 0)
+	{
+		mHealth = std::max(0, mHealth - damage);
+	}
 }
 
 sf::Vector2f Enemy::GetSize() const
@@ -107,4 +128,22 @@ void Enemy::SyncSprites()
 	mEnemySprite.setPosition({ mPosition.mX, mPosition.mY });
 }
 
+int Enemy::GetHealth() const
+{
+	return mHealth;
+}
 
+bool Enemy::IsDead() const
+{
+	return mHealth <= 0;
+}
+
+Vector Enemy::GetPosition() const
+{
+	return mPosition;
+}
+
+float Enemy::GetRadius() const
+{
+	return ENEMY_RADIUS;
+}

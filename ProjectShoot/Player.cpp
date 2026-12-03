@@ -1,4 +1,5 @@
 #include "Player.h"
+#include "Collision.h"  
 
 Player::Player() : mPosition(PLAYER_ORIPOS), mScreenPosition(PLAYER_ORIPOS),
 				mPlayerSprite(AssetManager::GetInstance().GetTexture("Assets/Player/player.png", false))
@@ -50,6 +51,36 @@ void Player::SyncSprites()
 	mPlayerSprite.setPosition({ mPosition.mX,mPosition.mY });
 }
 
+void Player::HandleShooting(float deltaTime)
+{
+    mFireTimer += deltaTime;
+
+    if (mFireTimer >= PLAYER_FIRE_INTERVAL)
+    {
+        mFireTimer -= PLAYER_FIRE_INTERVAL;
+
+        Vector spawnPosition(mPosition.mX, mPosition.mY - PLAYER_RADIUS);
+
+        mProjectiles.emplace_back(spawnPosition, Vector(0.0f, -1.0f), PLAYER_PROJECTILE_SPEED);
+    }
+}
+
+void Player::UpdateProjectiles(float deltaTime, const sf::FloatRect& camBounds)
+{
+    for (Projectile& projectile : mProjectiles)
+    {
+        projectile.Update(deltaTime);
+    }
+
+    mProjectiles.erase(std::remove_if(mProjectiles.begin(), mProjectiles.end(), [&](const Projectile& projectile)
+        {
+            return projectile.IsOutsideCamera(camBounds);
+        }
+    ),
+        mProjectiles.end()
+    );
+}
+
 void Player::Update(float deltaTime, const InputManager& input, const sf::FloatRect& camBounds)
 {
     HandleMovement(deltaTime, input);
@@ -58,11 +89,31 @@ void Player::Update(float deltaTime, const InputManager& input, const sf::FloatR
     mPosition.mY = camBounds.position.y + mScreenPosition.y;
 
     SyncSprites();
+
+    // Projectile system
+    UpdateProjectiles(deltaTime, camBounds);
+    HandleShooting(deltaTime);
 }
 
 void Player::Draw(sf::RenderWindow& worldWindow) const
 {
-	worldWindow.draw(mPlayerSprite);
+    worldWindow.draw(mPlayerSprite);
+
+    sf::CircleShape hitbox(PLAYER_RADIUS);
+
+    hitbox.setOrigin({ PLAYER_RADIUS, PLAYER_RADIUS });
+    hitbox.setPosition({ mPosition.mX, mPosition.mY });
+
+    hitbox.setFillColor(sf::Color::Transparent);
+    hitbox.setOutlineColor(sf::Color::Green);
+    hitbox.setOutlineThickness(-1.0f);
+	worldWindow.draw(hitbox);
+
+    for (const Projectile& projectile : mProjectiles)
+    {
+        projectile.Draw(worldWindow);
+    }
+
 }
 
 Vector Player::GetPosition() const
@@ -82,5 +133,41 @@ void Player::TakeDamage(int damage)
 	}
 }
 
+bool Player::IsDead() const
+{
+    return mHealth <= 0;
+}
 
+void Player::Reset()
+{
+    mHealth = PLAYER_MAX_HEALTH;
 
+    mPosition = Vector(PLAYER_ORIPOS);
+    mScreenPosition = sf::Vector2f(PLAYER_ORIPOS);
+
+    mProjectiles.clear();
+    mFireTimer = PLAYER_FIRE_INTERVAL;
+
+    SyncSprites();
+}
+
+float Player::GetRadius() const
+{
+    return PLAYER_RADIUS;
+}
+
+bool Player::TryProjectileHit(const Vector& targetPosition, float targetRadius)
+{
+        
+    for (auto it = mProjectiles.begin(); it != mProjectiles.end(); ++it)
+    {
+        if (Collision::CircleRectangle(targetPosition, targetRadius, it->GetBounds()))
+        {
+            mProjectiles.erase(it);
+
+            return true;
+        }
+    }
+
+    return false;
+}

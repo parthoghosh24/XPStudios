@@ -156,6 +156,7 @@ xcopy /y /d /e /i "$(ProjectDir)Assets" "$(OutDir)Assets"</Command>
     <ClCompile Include="MainMenu.cpp" />
     <ClCompile Include="InputManager.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="Projectile.cpp" />
     <ClCompile Include="Run.cpp" />
     <ClCompile Include="ScoreUI.cpp" />
     <ClCompile Include="Vector.cpp" />
@@ -163,6 +164,7 @@ xcopy /y /d /e /i "$(ProjectDir)Assets" "$(OutDir)Assets"</Command>
   <ItemGroup>
     <ClInclude Include="Headers\AssetManager.h" />
     <ClInclude Include="Headers\Camera.h" />
+    <ClInclude Include="Headers\Collision.h" />
     <ClInclude Include="Headers\Config.h" />
     <ClInclude Include="Headers\Enemy.h" />
     <ClInclude Include="Headers\EnemySpawner.h" />
@@ -172,6 +174,7 @@ xcopy /y /d /e /i "$(ProjectDir)Assets" "$(OutDir)Assets"</Command>
     <ClInclude Include="Headers\InputManager.h" />
     <ClInclude Include="Headers\MainMenu.h" />
     <ClInclude Include="Headers\Player.h" />
+    <ClInclude Include="Headers\Projectile.h" />
     <ClInclude Include="Headers\ScoreUI.h" />
     <ClInclude Include="Headers\Utility.h" />
     <ClInclude Include="Headers\Vector.h" />

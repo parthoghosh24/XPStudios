@@ -21,6 +21,7 @@ public:
 
 	sf::FloatRect GetCameraBoundaries() const;
 
+	void Reset();
 
 private:
 	sf::View mCameraView;
