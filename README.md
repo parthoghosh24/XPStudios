@@ -13,4 +13,4 @@ This Xiao and Partho's C++ T2 project.
 * Compile and run.
 
 ## How to build
-TBA
+Just choose Debug/Release from the Visual Studio and build project. Exe would be built.
