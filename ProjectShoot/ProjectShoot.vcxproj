@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -153,6 +153,8 @@ xcopy /y /d /e /i "$(ProjectDir)Assets" "$(OutDir)Assets"</Command>
     <ClCompile Include="FontManager.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="EnemySpawner.cpp" />
+    <ClCompile Include="GameManager.cpp" />
+    <ClCompile Include="PlayerHealthUI.cpp" />
     <ClCompile Include="MainMenu.cpp" />
     <ClCompile Include="InputManager.cpp" />
     <ClCompile Include="Player.cpp" />
@@ -170,10 +172,12 @@ xcopy /y /d /e /i "$(ProjectDir)Assets" "$(OutDir)Assets"</Command>
     <ClInclude Include="Headers\EnemySpawner.h" />
     <ClInclude Include="Headers\FontManager.h" />
     <ClInclude Include="Headers\Game.h" />
+    <ClInclude Include="Headers\GameManager.h" />
     <ClInclude Include="Headers\IHitable.h" />
     <ClInclude Include="Headers\InputManager.h" />
     <ClInclude Include="Headers\MainMenu.h" />
     <ClInclude Include="Headers\Player.h" />
+    <ClInclude Include="Headers\PlayerHealthUI.h" />
     <ClInclude Include="Headers\Projectile.h" />
     <ClInclude Include="Headers\ScoreUI.h" />
     <ClInclude Include="Headers\Utility.h" />
@@ -215,6 +219,7 @@ xcopy /y /d /e /i "$(ProjectDir)Assets" "$(OutDir)Assets"</Command>
   <ItemGroup>
     <Image Include="Assets\Background\bg.png" />
     <Image Include="Assets\Enemy\enemy.png" />
+    <Image Include="Assets\Enemy\enemyDestroyed.png" />
     <Image Include="Assets\Enemy\enemyEngine.png" />
     <Image Include="Assets\Player\player.png" />
   </ItemGroup>

@@ -33,10 +33,12 @@ private:
 
 	Vector mPosition;
 	sf::Vector2f mScreenPosition;
-	sf::Sprite mPlayerSprite;
-	//sf::Sprite mEngineSprite;
+	sf::Sprite mPlayerSprite;	
 
 	std::vector<Projectile> mProjectiles;
+
+	float mHitStartTime = 0.f;
+	float mHitDuration = PLAYER_HIT_DURATION;
 
 	void HandleMovement(float deltaTime, const InputManager& input);
 	void ClampToCamera(const sf::FloatRect& camBounds);
@@ -44,5 +46,7 @@ private:
 
 	void HandleShooting(float deltaTime);
 	void UpdateProjectiles(float deltaTime, const sf::FloatRect& camBounds);
+
+
 
 };

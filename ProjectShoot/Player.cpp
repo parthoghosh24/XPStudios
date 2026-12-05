@@ -83,6 +83,18 @@ void Player::UpdateProjectiles(float deltaTime, const sf::FloatRect& camBounds)
 
 void Player::Update(float deltaTime, const InputManager& input, const sf::FloatRect& camBounds)
 {
+    // count down mHitTime
+    if (mHitStartTime > 0.0f)
+    {
+        mHitStartTime -= deltaTime;
+    }
+
+    // on mHitTime reset, reset the color
+    if (mHitStartTime <= 0.0f)
+    {
+        mPlayerSprite.setColor(sf::Color::White);
+    }
+
     HandleMovement(deltaTime, input);
     ClampToCamera(camBounds);
     mPosition.mX = camBounds.position.x + mScreenPosition.x;
@@ -130,6 +142,11 @@ void Player::TakeDamage(int damage)
 {
 	if (damage > 0) {
 		mHealth = std::max(0, mHealth - damage);
+
+        // paint hit color
+        mPlayerSprite.setColor(sf::Color::Red);
+        //start timer
+        mHitStartTime = mHitDuration;
 	}
 }
 

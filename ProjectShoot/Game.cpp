@@ -46,6 +46,13 @@ void Game::HandleEvents()
 
 void Game::Update(float deltaTime)
 {
+
+	if (GameManager::GetInstance().IsGameOver())
+	{
+		ResetGame();
+		mCurrentState = State::MainMenu;
+		return;
+	}
 	// Get focus for the input to work
 	mInputManager.Update(mWindow.hasFocus());
 
@@ -87,7 +94,12 @@ void Game::Update(float deltaTime)
 		LOG_LN("Player HP: " << mPlayer.GetHealth());
 	}
 
-	mScoreUI.SetScore(mScore);
+	// GameManager get score here
+	mScoreUI.SetScore(GameManager::GetInstance().GetScore());
+
+	// Set player health;
+	mPlayerHealthUI.SetHealth(mPlayer.GetHealth());
+	
 	EnemySpawner::GetInstance().Update(deltaTime, mCamera.GetCameraBoundaries(), mPlayer);
 
 	if (mPlayer.IsDead())
@@ -136,6 +148,7 @@ void Game::Render()
 		Camera::ResetToDefault(mWindow);
 		//Render score ui
 		mScoreUI.Draw(mWindow);
+		mPlayerHealthUI.Draw(mWindow);
 	}	
 	mWindow.display();
 
@@ -148,6 +161,9 @@ void Game::ResetGame()
 	mPlayer.Reset();
 
 	EnemySpawner::GetInstance().Initialize();
+
+	GameManager::GetInstance().UpdateGameOver(false);
+	GameManager::GetInstance().ResetScore();
 
 	mScore = 0;
 	mScoreUI.SetScore(mScore);

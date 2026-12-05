@@ -3,6 +3,7 @@
 #include <Config.h>
 #include <vector>
 #include <random>
+#include <GameManager.h>
 #include "Player.h"
 
 // I need this for dealing damage on player

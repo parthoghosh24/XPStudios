@@ -13,12 +13,16 @@
 #define ENEMY_SPAWN_INTERVAL 0.5f
 #define ENEMY_SPAWN_DELAY 2.0f
 #define ENEMY_MAX_HEALTH 30
+#define ENEMY_HIT_DURATION 0.15f
 
 // Player config
 #define PLAYER_MOVE_SPEED 350.0f
 #define PLAYER_MAX_HEALTH 100
 #define PLAYER_RADIUS 12.0f
 #define PLAYER_ORIPOS SCREEN_W * 0.5f, SCREEN_H * 0.8f
+#define PLAYER_ATTACK_SCORE 50
+#define PLAYER_HIT_DURATION 0.15f
+
 
 // Player projectile config
 #define PLAYER_FIRE_INTERVAL 0.2f

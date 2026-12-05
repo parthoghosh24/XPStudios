@@ -1,6 +1,7 @@
 #pragma once
 #include <IHitable.h>
 #include <SFML/Graphics.hpp>
+#include <GameManager.h>
 #include <Config.h>
 #include <Vector.h>
 
@@ -8,6 +9,8 @@
 #define ENGINE_FRAME_SIZE 128
 #define ENGINE_FRAMES 12 //1536px / 128
 #define ENGINE_FRAME_TIME 0.06f
+#define ENEMY_DESTROY_FRAME_TIME 0.06f
+#define ENEMY_DESTROY_FRAMES 14 // 1792px / 128
 #define SINE_AMPLITUDE 150.f
 #define SINE_FREQUENCY 2.f
 
@@ -35,6 +38,9 @@ public:
 	// This method helps determing whether this enemy is has gone past the camera's Y bounds
 	bool IsBelow(const sf::FloatRect& cam) const;
 
+	// This method is required to ensure in spawner that we will only erase once the animation of destroy has been played
+	bool IsFinished() const;
+
 private:
 	enum class Pattern : uint8_t
 	{
@@ -44,18 +50,20 @@ private:
 
 	sf::Sprite mEnemySprite;
 	sf::Sprite mEnemyEngineSprite;
+	sf::Sprite mEnemyDestroyedSprite;
 	int mEngineFrame = 0; // This holds the index for the engine frame image
+	int mEnemyDestroyFrame = 0;
 	int mHealth;
 	float mEnemySpeed;
 	float mEnemyEngineTimer;
+	float mEnemyDestroyTimer = 0.f;
+	bool mDestroyFinished = false;
 	Vector mPosition;
 	Pattern mCurrentPattern = Pattern::Straight;
 	// For random generation https://en.cppreference.com/cpp/numeric/random/uniform_int_distribution	
-	void SyncSprites();
+	void SyncSprites();	
 	float mBaseX = 0.f;
+	float mHitStartTime = 0.f;
+	float mHitDuration = ENEMY_HIT_DURATION;
 	float mElapsed = 0.f;
-
-	
-
-	
 };

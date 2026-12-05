@@ -17,6 +17,7 @@ void EnemySpawner::Initialize()
 
 void EnemySpawner::Update(float deltaTime, const sf::FloatRect& camBounds, Player& player)
 {
+	
 	mTimer += deltaTime;
 
 	// switch between various states for enemy spawnning
@@ -79,16 +80,23 @@ void EnemySpawner::Update(float deltaTime, const sf::FloatRect& camBounds, Playe
 	// Loop through all enemies and update them
 	for (Enemy& enemy : mEnemies)
 	{
-		if (!enemy.IsDead())
-		{
+		
+		
 			enemy.Update(deltaTime, player.GetPosition());
-		}
+		
 	}
 
 	HandleCollisions(player);
 
 	// Removing enemies once they have gone past the cam bounds - https://stackoverflow.com/questions/39019806/using-erase-remove-if-idiom
-	mEnemies.erase(std::remove_if(mEnemies.begin(), mEnemies.end(), [&](const Enemy& enemy) {return  enemy.IsDead() || enemy.IsBelow(camBounds); }), mEnemies.end());
+	mEnemies.erase(std::remove_if(mEnemies.begin(), mEnemies.end(), [&](const Enemy& enemy) {return  enemy.IsFinished() || enemy.IsBelow(camBounds); }), mEnemies.end());
+
+	// no enemies left
+	if (mEnemies.size() <= 0)
+	{
+		GameManager::GetInstance().UpdateGameOver(true);
+		return;
+	}
 
 
 }
@@ -127,8 +135,8 @@ void EnemySpawner::HandleCollisions(Player& player)
 
 		// Projectile and enemy collision
 		while (!enemy.IsDead() && player.TryProjectileHit(enemy.GetPosition(), enemy.GetRadius()))
-		{
-			enemy.TakeDamage(PLAYER_PROJECTILE_DAMAGE);
+		{			
+			enemy.TakeDamage(PLAYER_PROJECTILE_DAMAGE);			
 		}
 		// Do not check contact collision for dead enemies
 		if (enemy.IsDead())
@@ -141,8 +149,10 @@ void EnemySpawner::HandleCollisions(Player& player)
 		{
 			player.TakeDamage(ENEMY_CONTACT_DAMAGE);
 
+			
 			// Remove the enemy on contact
 			enemy.TakeDamage(enemy.GetHealth());
+			GameManager::GetInstance().UpdateScore(PLAYER_ATTACK_SCORE);
 		}
 	}
 }

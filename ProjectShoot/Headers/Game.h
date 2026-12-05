@@ -4,10 +4,12 @@
 #include <Camera.h>
 #include <Config.h>
 #include <EnemySpawner.h>
+#include <GameManager.h>
 #include <iostream>
 #include <InputManager.h>
 #include <MainMenu.h>
 #include <ScoreUI.h>
+#include <PlayerHealthUI.h>
 #include <Player.h>
 
 /*
@@ -31,6 +33,7 @@ private:
 	sf::RenderWindow mWindow; // Window to be rendered	
 	Camera mCamera;	
 	ScoreUI mScoreUI;
+	PlayerHealthUI mPlayerHealthUI;
 	int mScore = 0;
 	State mCurrentState = State::MainMenu;
 	InputManager mInputManager;
