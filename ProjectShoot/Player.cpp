@@ -109,6 +109,12 @@ void Player::Update(float deltaTime, const InputManager& input, const sf::FloatR
 
 void Player::Draw(sf::RenderWindow& worldWindow) const
 {
+    
+    for (const Projectile& projectile : mProjectiles)
+    {
+        projectile.Draw(worldWindow);
+    }
+
     worldWindow.draw(mPlayerSprite);
 
     sf::CircleShape hitbox(PLAYER_RADIUS);
@@ -121,10 +127,9 @@ void Player::Draw(sf::RenderWindow& worldWindow) const
     hitbox.setOutlineThickness(-1.0f);
 	worldWindow.draw(hitbox);
 
-    for (const Projectile& projectile : mProjectiles)
-    {
-        projectile.Draw(worldWindow);
-    }
+    
+
+    
 
 }
 
