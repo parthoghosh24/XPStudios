@@ -6,7 +6,7 @@ This Xiao and Partho's C++ T2 project.
 
 * Ensure you have Visual Studio 2022.
 * Run `git clone https://github.com/parthoghosh24/XPStudios.git` to clone this project locally.
-* Run `cd ProjectShoot` and run `setup.cmd`. That should setup SFML in the project.
+* Go into `ProjectShoot` and run `setup.cmd`. That should setup SFML in the project.
 * Open the project into Visual Studio 2022. You can right click and open in visual studio within `ProjectShoot` folder.
 * Compile and run.
 
